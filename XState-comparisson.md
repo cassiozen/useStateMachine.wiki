@@ -1,4 +1,4 @@
-I’m a huge XState fan and this library obviously took a lot of inspiration from it. XState is still the golden standard for state machines in JavaScript, but this library has a more niche use case:
+I’m a huge XState fan and this library obviously took a lot of inspiration from it. XState is the golden standard for state machines in JavaScript, but this library has a more niche use case:
 
 - It's React specific: it follow react idiomatic patterns (like naming the transition "effect" and following the same useEffect cleanup pattern). Being React-specific also means it can use React’s built-in hooks, useReducer and useEffect do most of the heavy lifting, and as a good consequence this lib is small. 
 
