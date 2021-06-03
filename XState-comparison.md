@@ -7,3 +7,11 @@ I’m a huge XState fan and this library obviously took a lot of inspiration fro
 - It is a little less strict: You can call send from effects, effects can be inlined in the state machine config. I think this makes it more "practical" for daily use at the cost of strict correctness.
 
 Finally, it has a heavy focus on type inference - it's nice when a library can provide autocompletion and type checking without requiring you to manually provide typing definitions. 
+
+## And how does it compare to `@xstate/fsm`?
+
+The gist is: 
+
+- Right now both libs are similar in feature set - but this might change in the future as we're currently working on hierarchical state machines support.
+- They're both small, so if size is your main consideration you can't go wrong with any.
+- Pros: This is more react idiomatic, and has great TypeScript support with automatic type inference.
