@@ -1,4 +1,4 @@
-You can send events can be sent in an object notation in addition to the string notation: (e.g. `send("TOGGLE")` or `send({ type: "TOGGLE" })`. The latter accepts arbitrary keys and values that can be accessed inside effects and guards.
+events can be sent in an object notation in addition to the string notation: (e.g. `send("TOGGLE")` or `send({ type: "TOGGLE" })`. The latter accepts arbitrary keys and values that can be accessed inside effects and guards.
 
 ```typescript
 const [machine, send] = useStateMachine<{ time: number }>({ time: 0 })({
