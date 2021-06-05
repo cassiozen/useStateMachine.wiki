@@ -12,6 +12,6 @@ Finally, it has a heavy focus on type inference - it's nice when a library can p
 
 The gist is: 
 
-- Right now both libs are similar in feature set - but this might change in the future as we're currently working on hierarchical state machines support.
+- Right now both libs are similar in feature set. I’d say XState/fsm is more mature. 
 - They're both small, so if size is your main consideration you can't go wrong with any.
 - Pros: This is more react idiomatic, and has great TypeScript support with automatic type inference.
