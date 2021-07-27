@@ -1,4 +1,25 @@
-Version 1.0 introduces some breaking changes in the API for `effects` and `guards`:
+Version 1.0 introduces a few API changes:
+
+- No more curried function: Extended state is now declared within the State Machine configuration object
+- New signature for `effects` and `guards`
+
+## New Context Configuration:
+
+**Before**
+
+```ts
+const [state, send] = useStateMachine(/* Context */)(/* Configuration */);
+```
+
+**After**
+
+```ts
+const [state, send] = useStateMachine(/* Configuration (including context) */);
+```
+
+
+
+## `effects` and `guards`:
 
 - Both functions receive a single object with multiple keys instead of multiple parameters.
 - Effects now receive the context.
