@@ -1,59 +1,39 @@
-events can be sent in an object notation in addition to the string notation: (e.g. `send("TOGGLE")` or `send({ type: "TOGGLE" })`. The latter accepts arbitrary keys and values that can be accessed inside effects and guards.
+Sending data together with events can be used to provide values that will then be used inside the effects or to update the context.
+
+By default, all events are typed and you can send them by using the string notation (`send("UPDATE")`) or object notation (`send({ type: "UPDATE"})`). To augment an already typed event to include arbitrary data, you need to define it in the `schema`:
 
 ```typescript
-const [machine, send] = useStateMachine<{ time: number }>({ time: 0 })({
+const [machine, send] = useStateMachine({
+  schema: {
+    context: t<{time: number}>(),
+    events: {
+      STOP: t<{resetTime: Number}>()
+    }
+  },
+  context: {time: 0},
   initial: 'idle',
-  verbose: true,
   states: {
     idle: {
       on: {
         START: 'running',
       },
-      effect(_, update, event) {
-        update(() => ({ time: event?.resetTime }));
+      effect({setContext, event}) {
+        setContext(() => ({ time: event?.resetTime }));
       },
     },
     running: {
       on: {
         STOP: 'idle',
       },
-      effect(_, update) {
+      effect({ setContext }) {
         // ...
-      },
+      }
     }
   },
 });
-
-send({ type: 'STOP', resetTime: 10 });
 ```
 
-By default all additional values are typed as `any`, but you can provide custom types as a generic:
+**Note** that you don't need to declare all your events in the `schema`, only the ones you're adding arbitrary keys and values.
 
-```typescript
-const [machine, send] = useStateMachine<{ time: number }, { type: 'START' } | { type: 'STOP'; resetTime: number }>({
-  time: 0,
-})({
-  initial: 'idle',
-  verbose: true,
-  states: {
-    idle: {
-      on: {
-        START: 'running',
-      },
-      effect(_, update, event) {
-        if (event?.type === 'STOP') update(() => ({ time: event?.resetTime }));
-      },
-    },
-    running: {
-      on: {
-        STOP: 'idle',
-      },
-      effect(_, update) {
-        // ...
-      },
-    },
-  },
-});
 
-send({ type: 'STOP', resetTime: 10 });
-```
+
