@@ -5,32 +5,28 @@ By default, all events are typed and you can send them by using the string notat
 ```typescript
 const [machine, send] = useStateMachine({
   schema: {
-    context: t<{time: number}>(),
+    context: t<{ timeout?: number }>(),
     events: {
-      STOP: t<{resetTime: Number}>()
+      PING: t<{ value: number }>()
     }
   },
-  context: {time: 0},
-  initial: 'idle',
+  context: {timeout: undefined},
+  initial: 'waiting',
   states: {
-    idle: {
+    waiting: {
       on: {
-        START: 'running',
-      },
-      effect({setContext, event}) {
-        setContext(() => ({ time: event?.resetTime }));
-      },
-    },
-    running: {
-      on: {
-        STOP: 'idle',
-      },
-      effect({ setContext }) {
-        // ...
+        PING: 'pinged'
       }
+    },
+    pinged: {
+      effect({ setContext, event }) {
+        setContext(c => ({ timeout: event?.value ?? 0 }));
+      },
     }
   },
 });
+
+send({ type: 'PING', value: 150 })
 ```
 
 **Note** that you don't need to declare all your events in the `schema`, only the ones you're adding arbitrary keys and values.
